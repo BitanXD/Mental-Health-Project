@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A private student wellbeing reflection powered by the Student Mental Health Score Predictor.">
+  <title>Wellbeing Compass | Student Mental Health</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Wellbeing Compass home">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>wellbeing<span class="brand-accent">/</span>compass</span>
+      </a>
+      <div class="header-note"><span class="pulse-dot" aria-hidden="true"></span> Private reflection tool</div>
+    </header>
+
+    <main id="top">
+      <section class="intro-section" aria-labelledby="page-title">
+        <div class="intro-copy">
+          <p class="eyebrow">Student mental health · regression model</p>
+          <h1 id="page-title">A clearer view of your <em>everyday</em> wellbeing.</h1>
+          <p class="intro-text">Share a few rhythms from your week. Your habits become a gentle, data-informed snapshot to help you notice patterns.</p>
+          <div class="trust-row">
+            <span>01 / Reflect</span><span>02 / Discover</span><span>03 / Reset</span>
+          </div>
+        </div>
+        <div class="intro-art" aria-hidden="true">
+          <div class="sun-disc"></div>
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <span class="art-label">small<br>signals<br>matter</span>
+        </div>
+      </section>
+
+      <section class="workspace-grid" aria-label="Wellbeing assessment">
+        <form id="assessment-form" class="assessment-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Your snapshot</p>
+              <h2>Tell us about your current rhythm</h2>
+            </div>
+            <span class="required-note">* required</span>
+          </div>
+
+          <fieldset>
+            <legend>About you</legend>
+            <div class="field-grid three-columns">
+              <label class="field">
+                <span>Age <b>*</b></span>
+                <input name="Age" type="number" min="11" max="99" placeholder="21" required>
+              </label>
+              <label class="field">
+                <span>Gender <b>*</b></span>
+                <select name="Gender" required><option value="" disabled selected>Select</option><option>Female</option><option>Male</option></select>
+              </label>
+              <label class="field">
+                <span>Country <b>*</b></span>
+                <input name="Country" type="text" placeholder="India" required>
+              </label>
+            </div>
+            <div class="field-grid two-columns">
+              <label class="field">
+                <span>Academic level <b>*</b></span>
+                <select name="Academic_Level" required><option value="" disabled selected>Select level</option><option>Undergraduate</option><option>Graduate</option><option>High School</option></select>
+              </label>
+              <label class="field">
+                <span>Current stress level <b>*</b></span>
+                <select name="Stress_Level" required><option value="" disabled selected>How does it feel?</option><option>Low</option><option>Medium</option><option>High</option><option>Very High</option></select>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Digital life</legend>
+            <div class="field-grid two-columns">
+              <label class="field">
+                <span>Most-used platform <b>*</b></span>
+                <select name="Most_Used_Platform" required><option value="" disabled selected>Select platform</option><option>Facebook</option><option>LinkedIn</option><option>Instagram</option><option>Snapchat</option><option>Twitter</option><option>YouTube</option><option>TikTok</option><option>LINE</option><option>KakaoTalk</option><option>VKontakte</option><option>WhatsApp</option><option>WeChat</option></select>
+              </label>
+              <label class="field">
+                <span>Main purpose of use <b>*</b></span>
+                <select name="Purpose_Of_Use" required><option value="" disabled selected>Select purpose</option><option>Networking</option><option>Education</option><option>Entertainment</option><option>News</option></select>
+              </label>
+            </div>
+            <div class="field-grid two-columns">
+              <label class="field range-field">
+                <span>Daily social media use <output id="usage-output">4.0 hrs</output></span>
+                <input name="Avg_Daily_Usage_Hours" id="usage-range" type="range" min="0.1" max="12" step="0.1" value="4">
+                <span class="range-labels"><small>15 min</small><small>12 hrs</small></span>
+              </label>
+              <label class="field">
+                <span>Daily phone unlocks <b>*</b></span>
+                <input name="Daily_Unlocks" type="number" min="1" placeholder="45" required>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Life balance</legend>
+            <div class="field-grid three-columns">
+              <label class="field">
+                <span>Study hours / day <b>*</b></span>
+                <input name="Study_Hours" type="number" min="0.1" max="23.9" step="0.1" placeholder="5.5" required>
+              </label>
+              <label class="field">
+                <span>Physical activity <b>*</b></span>
+                <input name="Physical_Activity_Hours" type="number" min="0.1" max="23.9" step="0.1" placeholder="1.0" required>
+              </label>
+              <label class="field">
+                <span>Sleep / night <b>*</b></span>
+                <input name="Sleep_Hours_Per_Night" type="number" min="0.1" max="23.9" step="0.1" placeholder="7.5" required>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-footer">
+            <p><span class="lock-icon" aria-hidden="true">⌑</span> Your answers stay in this session.</p>
+            <button class="primary-button" type="submit"><span>Calculate my snapshot</span><span aria-hidden="true">↗</span></button>
+          </div>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+        </form>
+
+        <aside class="result-panel" aria-live="polite">
+          <div class="result-topline"><span class="section-kicker">Your signal</span><span class="model-tag">MODEL · RF</span></div>
+          <div id="result-empty" class="result-empty">
+            <div class="empty-symbol" aria-hidden="true">◌</div>
+            <h2>Your snapshot<br>will appear here.</h2>
+            <p>Complete the reflection on the left to reveal your predicted mental health score.</p>
+          </div>
+          <div id="result-content" class="result-content" hidden>
+            <p class="score-label">Predicted mental health score</p>
+            <div class="score-wrap"><strong id="score-value">--</strong><span>/ 10</span></div>
+            <div class="score-meter"><span id="score-meter-fill"></span></div>
+            <p id="score-message" class="score-message"></p>
+            <div class="result-divider"></div>
+            <p class="result-footnote">This is a statistical estimate based on the patterns you shared, not a clinical assessment.</p>
+            <button id="reset-button" class="text-button" type="button">Start another reflection <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="result-decoration" aria-hidden="true"><span></span><span></span><span></span></div>
+        </aside>
+      </section>
+    </main>
+    <footer class="site-footer"><span>Wellbeing Compass</span><span>Made for more mindful weeks.</span></footer>
+  </div>
+</body>
+</html>
