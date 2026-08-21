@@ -39,8 +39,21 @@ Student Mental Health/
 │
 ├── 📓 mental_health_model.ipynb
 ├── 🤖 Mental_Health_Model.pkl
-└── 📄 README.md
+├── 🐍 main.py
+├── 🌐 index.html
+├── 🎨 styles.css
+├── ⚡ script.js
+└── 📄 requirements.txt
 ```
+
+---
+
+## 🧰 Technology Used
+
+- **Python, FastAPI, and Pydantic:** REST API development, request validation, and prediction serving.
+- **Pandas and scikit-learn:** Data preparation, feature engineering, preprocessing, regression modelling, and evaluation.
+- **HTML, CSS, and JavaScript:** Responsive frontend for collecting student information and displaying prediction results.
+- **Joblib:** Serialization and loading of the trained machine learning pipeline.
 
 ---
 
@@ -197,9 +210,31 @@ joblib.dump(rf_pipeline, 'Mental_Health_Model.pkl')
 
 ---
 
+### 8. 🚀 Backend API and Frontend
+
+- Completed a FastAPI backend in `main.py` with a `/predict` POST endpoint.
+- Added Pydantic validation for demographic, social media, academic, lifestyle, and stress-level inputs.
+- Added a responsive frontend using `index.html`, `styles.css`, and `script.js`.
+- Connected the frontend to the API and verified a successful prediction response.
+
+### 9. 📍 Project Status
+
+✅ Machine learning model completed and exported
+
+✅ FastAPI backend completed
+
+✅ Responsive frontend completed and connected to the backend
+
+⏳ **Pending:** Deploy the backend and frontend to a public hosting platform and configure the production API URL.
+
+---
+
 ## 📦 Dependencies
 
 ```
+fastapi
+uvicorn
+pydantic
 numpy
 pandas
 matplotlib
@@ -212,17 +247,21 @@ joblib
 
 ## 🛠️ How to Run
 
-1. Clone the repository
+1. Clone the repository.
 2. Install dependencies:
    ```bash
-   pip install numpy pandas matplotlib seaborn scikit-learn joblib
+  pip install -r requirements.txt
    ```
-3. Open `mental_health_model.ipynb` in Jupyter or Google Colab
-4. Place the dataset CSV in the same directory (or update the path in the notebook)
-5. Run all cells in order
+3. Start the FastAPI backend:
+  ```bash
+  uvicorn main:app --reload
+  ```
+4. Open `index.html` in a browser while the API is running on `http://127.0.0.1:8000`.
+5. Use `http://127.0.0.1:8000/docs` to explore the interactive API documentation.
+6. To reproduce the model training, open `mental_health_model.ipynb` in Jupyter or Google Colab and run the cells in order.
 
 ---
 
 <div align="center">
   <sub>Built with ❤️ | Student Mental Health Research Project</sub>
-</div>
+</div>
