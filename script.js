@@ -9,7 +9,7 @@ const scoreMeter = document.querySelector('#score-meter-fill');
 const scoreMessage = document.querySelector('#score-message');
 const resetButton = document.querySelector('#reset-button');
 
-const API_URL = 'http://127.0.0.1:8000/predict';
+const API_URL = 'https://mental-health-project-2r6c.onrender.com/predict';
 
 usageRange.addEventListener('input', () => {
   usageOutput.textContent = `${Number(usageRange.value).toFixed(1)} hrs`;
